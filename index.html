@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#1a3a6e">
+    <meta name="description" content="友邦盈御多元貨幣計劃3 - 退休金規劃方案">
+    <link rel="manifest" href="manifest.json">
+    <title>友邦盈御多元貨幣計劃3 | 退休金規劃方案</title>
+    <style>
+        :root {
+            --primary: #1a3a6e;
+            --primary-light: #2d5a9e;
+            --accent: #d4af37;
+            --accent-light: #f0c75e;
+            --bg: #f8f9fa;
+            --text: #333;
+            --text-light: #666;
+            --text-muted: #999;
+            --safe-top: env(safe-area-inset-top);
+            --safe-bottom: env(safe-area-inset-bottom);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Helvetica Neue", "Microsoft JhengHei", sans-serif;
+            background: linear-gradient(180deg, var(--primary) 0%, var(--primary-light) 100%);
+            min-height: 100vh;
+            color: var(--text);
+            padding-top: var(--safe-top);
+            padding-bottom: calc(80px + var(--safe-bottom));
+        }
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            background: #fff;
+            min-height: 100vh;
+        }
+
+        /* Banner */
+        .banner {
+            position: relative;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            padding: 50px 20px 30px;
+            text-align: center;
+            color: #fff;
+            overflow: hidden;
+        }
+        .banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        .banner-content {
+            position: relative;
+            z-index: 1;
+        }
+        .logo-wrap {
+            width: 90px;
+            height: 90px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+        .logo-wrap span {
+            font-size: 36px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        .banner h1 {
+            font-size: 26px;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+        }
+        .banner .subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+        .banner .tag {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+
+        /* Share Bar */
+        .share-bar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 15px 20px;
+            background: #fff;
+            border-bottom: 1px solid #eee;
+        }
+        .share-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border: 1px solid var(--primary);
+            background: #fff;
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .share-btn:active {
+            background: var(--primary);
+            color: #fff;
+        }
+        .share-btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Section */
+        .section {
+            padding: 25px 20px;
+            border-bottom: 1px solid #f0f0f0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .section-title {
+            font-size: 18px;
+            color: var(--primary);
+            margin-bottom: 18px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 22px;
+            background: var(--accent);
+            margin-right: 12px;
+            border-radius: 2px;
+        }
+
+        /* Company Intro */
+        .company-card {
+            background: linear-gradient(135deg, #f8f5e8 0%, #fdfbf3 100%);
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid var(--accent);
+        }
+        .company-card h3 {
+            color: var(--primary);
+            font-size: 17px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .company-card p {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.8;
+            text-align: justify;
+        }
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .stat-item {
+            text-align: center;
+            padding: 12px 8px;
+            background: #fff;
+            border-radius: 10px;
+        }
+        .stat-item .num {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        .stat-item .label {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* Client Info */
+        .client-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .client-card {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 18px 15px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .client-card:active {
+            transform: scale(0.98);
+        }
+        .client-card .label {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+        .client-card .value {
+            font-size: 18px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        .client-card.highlight {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            grid-column: span 2;
+        }
+        .client-card.highlight .label,
+        .client-card.highlight .value {
+            color: #fff;
+        }
+
+        /* Product */
+        .product-intro {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .feature-item {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 18px 15px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .feature-item:active {
+            transform: scale(0.96);
+        }
+        .feature-item .icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        .feature-item .text {
+            font-size: 13px;
+            color: var(--text);
+            font-weight: 500;
+        }
+        .premium-box {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            color: #fff;
+            margin-top: 15px;
+        }
+        .premium-box .amount {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 8px 0;
+        }
+        .premium-box .detail {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        /* Chart Section */
+        .chart-container {
+            background: var(--bg);
+            border-radius: 16px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        .chart-title {
+            font-size: 15px;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .chart-svg {
+            width: 100%;
+            height: auto;
+        }
+        .chart-note {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--accent) 0%, var(--primary) 100%);
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: var(--bg);
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+        .timeline-item:active {
+            transform: translateX(5px);
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 14px;
+            height: 14px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 3px solid #fff;
+            box-shadow: 0 0 0 2px var(--accent);
+        }
+        .timeline-item .year {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+        .timeline-item .event {
+            font-size: 14px;
+            color: var(--text);
+            font-weight: 500;
+        }
+        .timeline-item .value {
+            font-size: 18px;
+            color: var(--primary);
+            font-weight: bold;
+            margin-top: 4px;
+        }
+        .timeline-item.highlight {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+        }
+        .timeline-item.highlight .year,
+        .timeline-item.highlight .event,
+        .timeline-item.highlight .value {
+            color: #fff;
+        }
+
+        /* Data Table */
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            min-width: 500px;
+        }
+        .data-table th {
+            background: var(--primary);
+            color: #fff;
+            padding: 14px 10px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .data-table td {
+            padding: 14px 10px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+            white-space: nowrap;
+        }
+        .data-table tr:nth-child(even) td {
+            background: var(--bg);
+        }
+        .data-table .highlight td {
+            background: #e8f0ff !important;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        .data-table .gold td {
+            background: linear-gradient(135deg, #f8f5e8 0%, #fdfbf3 100%);
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Retirement */
+        .retire-summary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 16px;
+            padding: 30px 20px;
+            text-align: center;
+            color: #fff;
+            margin: 20px 0;
+        }
+        .retire-summary h3 {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+        .retire-amount {
+            font-size: 42px;
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+        .retire-amount small {
+            font-size: 18px;
+        }
+        .retire-label {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        .extract-box {
+            background: linear-gradient(135deg, #f8f5e8 0%, #fdfbf3 100%);
+            border: 2px solid var(--accent);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin: 15px 0;
+        }
+        .extract-box .label {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+        .extract-box .amount {
+            font-size: 28px;
+            color: var(--accent);
+            font-weight: bold;
+            margin: 8px 0;
+        }
+        .extract-box .note {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Disclaimer */
+        .disclaimer {
+            background: #fff8e6;
+            border: 1px solid #ffe4a0;
+            border-radius: 12px;
+            padding: 18px;
+            margin: 15px 0;
+        }
+        .disclaimer h4 {
+            font-size: 14px;
+            color: var(--accent);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .disclaimer ul {
+            list-style: none;
+            font-size: 12px;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+        .disclaimer li::before {
+            content: '•';
+            color: var(--accent);
+            margin-right: 8px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 25px 20px;
+            color: var(--text-muted);
+            font-size: 12px;
+            background: var(--bg);
+        }
+        .footer .brand {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        /* Floating CTA */
+        .floating-cta {
+            position: fixed;
+            bottom: var(--safe-bottom);
+            left: 0;
+            right: 0;
+            padding: 12px 20px;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 12px;
+            z-index: 1000;
+            transform: translateY(0);
+            transition: transform 0.3s;
+        }
+        .floating-cta.hidden {
+            transform: translateY(100%);
+        }
+        .btn-primary {
+            flex: 1;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-primary:active {
+            transform: scale(0.98);
+            opacity: 0.9;
+        }
+        .btn-secondary {
+            width: 50px;
+            height: 50px;
+            background: var(--bg);
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-secondary:active {
+            background: var(--primary);
+        }
+        .btn-secondary svg {
+            width: 22px;
+            height: 22px;
+            stroke: var(--primary);
+            transition: stroke 0.3s;
+        }
+        .btn-secondary:active svg {
+            stroke: #fff;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            z-index: 2000;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal {
+            width: 100%;
+            max-width: 480px;
+            background: #fff;
+            border-radius: 24px 24px 0 0;
+            padding: 25px;
+            padding-bottom: calc(25px + var(--safe-bottom));
+            transform: translateY(100%);
+            transition: transform 0.3s ease-out;
+        }
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+        .modal-handle {
+            width: 40px;
+            height: 4px;
+            background: #ddd;
+            border-radius: 2px;
+            margin: 0 auto 20px;
+        }
+        .modal h2 {
+            font-size: 20px;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 6px;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 15px;
+            color: var(--text);
+            background: var(--bg);
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        .form-submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+        .form-submit:active {
+            transform: scale(0.98);
+        }
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 32px;
+            height: 32px;
+            background: var(--bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .modal-close svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--text-muted);
+        }
+
+        /* Success Toast */
+        .toast {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 16px;
+            text-align: center;
+            z-index: 3000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        .toast.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        .toast .icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+        .toast h3 {
+            font-size: 18px;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        .toast p {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Banner -->
+        <div class="banner">
+            <div class="banner-content">
+                <div class="logo-wrap">
+                    <span>AIA</span>
+                </div>
+                <h1>盈御多元貨幣計劃 3</h1>
+                <p class="subtitle">摯享人生 · 財富傳承</p>
+                <div class="tag">退休金規劃方案</div>
+            </div>
+        </div>
+
+        <!-- Share Bar -->
+        <div class="share-bar">
+            <button class="share-btn" onclick="shareToWechat()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+                分享好友
+            </button>
+            <button class="share-btn" onclick="shareToMoments()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                </svg>
+                分享朋友圈
+            </button>
+        </div>
+
+        <!-- 公司介紹 -->
+        <div class="section" id="section-company">
+            <div class="section-title">關於友邦保險</div>
+            <div class="company-card">
+                <h3>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+                    </svg>
+                    AIA 友邦保險
+                </h3>
+                <p>友邦保險控股有限公司（「友邦」）於香港聯合交易所主板上市，股份代號「1299」，是最大的泛亞地區獨立上市人壽保險集團，覆蓋18個市場，包括中國內地、中國香港特別行政區、泰國、新加坡、馬來西亞、韓國、菲律賓、印尼、越南、澳洲、紐西蘭、中國澳門特別行政區、中國台灣地區、文萊、柬埔寨、緬甸及沙特阿拉伯。</p>
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <div class="num">100+</div>
+                        <div class="label">年歷史</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="num">18</div>
+                        <div class="label">市場覆蓋</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="num">390萬+</div>
+                        <div class="label">香港客戶</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 客戶概況 -->
+        <div class="section" id="section-client">
+            <div class="section-title">客戶概況</div>
+            <div class="client-grid">
+                <div class="client-card">
+                    <div class="label">年齡</div>
+                    <div class="value">34歲</div>
+                </div>
+                <div class="client-card">
+                    <div class="label">性別</div>
+                    <div class="value">男性</div>
+                </div>
+                <div class="client-card">
+                    <div class="label">貨幣</div>
+                    <div class="value">美元 USD</div>
+                </div>
+                <div class="client-card">
+                    <div class="label">繳費方式</div>
+                    <div class="value">年繳 10年</div>
+                </div>
+                <div class="client-card highlight">
+                    <div class="label">主要目標</div>
+                    <div class="value">退休金規劃</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 產品概要 -->
+        <div class="section" id="section-product">
+            <div class="section-title">產品概要</div>
+            <p class="product-intro">
+                <strong>盈御多元貨幣計劃 3</strong> 是友邦旗艦級儲蓄保險產品，提供多元貨幣選擇，讓您靈活應對不同人生階段的財務需求，同時實現財富穩健增值與世代傳承。
+            </p>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <div class="icon">🌍</div>
+                    <div class="text">多元貨幣<br>靈活轉換</div>
+                </div>
+                <div class="feature-item">
+                    <div class="icon">📈</div>
+                    <div class="text">預期回報<br>穩健增值</div>
+                </div>
+                <div class="feature-item">
+                    <div class="icon">🏦</div>
+                    <div class="text">保單貸款<br>靈活融資</div>
+                </div>
+                <div class="feature-item">
+                    <div class="icon">👨‍👩‍👧‍👦</div>
+                    <div class="text">財富傳承<br>代代相傳</div>
+                </div>
+            </div>
+            <div class="premium-box">
+                <div class="detail">年繳保費</div>
+                <div class="amount">$10,000 USD</div>
+                <div class="detail">繳費年期：10年 · 總保費：$50,000 USD</div>
+            </div>
+        </div>
+
+        <!-- 增值走勢圖 -->
+        <div class="section" id="section-chart">
+            <div class="section-title">預期現金價值增長</div>
+            <div class="chart-container">
+                <div class="chart-title">保單價值 vs 已繳保費</div>
+                <svg class="chart-svg" viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Grid -->
+                    <defs>
+                        <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#d4af37"/>
+                            <stop offset="100%" style="stop-color:#f0c75e"/>
+                        </linearGradient>
+                        <linearGradient id="areaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color:#d4af37;stop-opacity:0.3"/>
+                            <stop offset="100%" style="stop-color:#d4af37;stop-opacity:0.02"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Y axis labels -->
+                    <text x="8" y="25" font-size="9" fill="#999">90萬</text>
+                    <text x="8" y="75" font-size="9" fill="#999">60萬</text>
+                    <text x="8" y="125" font-size="9" fill="#999">30萬</text>
+                    <text x="8" y="175" font-size="9" fill="#999">0</text>
+                    <!-- X axis labels -->
+                    <text x="35" y="195" font-size="9" fill="#999">5年</text>
+                    <text x="85" y="195" font-size="9" fill="#999">15年</text>
+                    <text x="135" y="195" font-size="9" fill="#999">25年</text>
+                    <text x="185" y="195" font-size="9" fill="#999">35年</text>
+                    <text x="235" y="195" font-size="9" fill="#999">45年</text>
+                    <text x="285" y="195" font-size="9" fill="#999">50年</text>
+                    <!-- Premium line (horizontal) -->
+                    <line x1="35" y1="168" x2="330" y2="168" stroke="#ccc" stroke-width="1" stroke-dasharray="4,4"/>
+                    <text x="335" y="172" font-size="8" fill="#999">已繳保費</text>
+                    <!-- Area fill -->
+                    <path d="M35,168 L35,162 Q55,160 85,150 Q110,142 135,125 Q160,108 185,85 Q210,62 235,42 Q260,25 285,15 L330,10 L330,168 Z" fill="url(#areaGrad)"/>
+                    <!-- Value line -->
+                    <path d="M35,162 Q55,160 85,150 Q110,142 135,125 Q160,108 185,85 Q210,62 235,42 Q260,25 285,15 L330,10" fill="none" stroke="url(#lineGrad)" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Data points -->
+                    <circle cx="35" cy="162" r="5" fill="#d4af37" stroke="#fff" stroke-width="2"/>
+                    <circle cx="85" cy="150" r="5" fill="#d4af37" stroke="#fff" stroke-width="2"/>
+                    <circle cx="135" cy="125" r="5" fill="#d4af37" stroke="#fff" stroke-width="2"/>
+                    <circle cx="185" cy="85" r="5" fill="#d4af37" stroke="#fff" stroke-width="2"/>
+                    <circle cx="235" cy="42" r="5" fill="#d4af37" stroke="#fff" stroke-width="2"/>
+                    <circle cx="285" cy="15" r="6" fill="#1a3a6e" stroke="#d4af37" stroke-width="3"/>
+                    <!-- Value labels -->
+                    <text x="25" y="158" font-size="8" fill="#1a3a6e" font-weight="bold">$3.8萬</text>
+                    <text x="75" y="146" font-size="8" fill="#1a3a6e" font-weight="bold">$8萬</text>
+                    <text x="125" y="121" font-size="8" fill="#1a3a6e" font-weight="bold">$15萬</text>
+                    <text x="175" y="81" font-size="8" fill="#1a3a6e" font-weight="bold">$23萬</text>
+                    <text x="225" y="38" font-size="8" fill="#1a3a6e" font-weight="bold">$45萬</text>
+                    <text x="278" y="12" font-size="9" fill="#1a3a6e" font-weight="bold">$85萬</text>
+                </svg>
+                <div class="chart-note">* 圖表基於預期回報演示，實際回報視乎投資表現</div>
+            </div>
+        </div>
+
+        <!-- 時間線 -->
+        <div class="section" id="section-timeline">
+            <div class="section-title">人生里程碑規劃</div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="year">第 5 年 · 39歲</div>
+                    <div class="event">繳費期滿</div>
+                    <div class="value">累積 $38,000</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="year">第 8-9 年 · 42-43歲</div>
+                    <div class="event">預期回本</div>
+                    <div class="value">突破 $50,000</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="year">第 15 年 · 49歲</div>
+                    <div class="event">可考慮紅利鎖定</div>
+                    <div class="value">累積 $80,000</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="year">第 20 年 · 54歲</div>
+                    <div class="event">子女大學教育金</div>
+                    <div class="value">累積 $115,000</div>
+                </div>
+                <div class="timeline-item highlight">
+                    <div class="year">第 30 年 · 64歲</div>
+                    <div class="event">🏆 退休金啟動</div>
+                    <div class="value">累積 $230,000</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="year">第 40 年 · 74歲</div>
+                    <div class="event">指數級增長</div>
+                    <div class="value">累積 $450,000</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="year">第 50 年 · 84歲</div>
+                    <div class="event">財富傳承孫輩</div>
+                    <div class="value">累積 $850,000</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 數據表 -->
+        <div class="section" id="section-table">
+            <div class="section-title">利益演示表</div>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>保單年度</th>
+                            <th>年齡</th>
+                            <th>已繳保費</th>
+                            <th>預期總價值</th>
+                            <th>倍數</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>5</td>
+                            <td>40歲</td>
+                            <td>$50,000</td>
+                            <td>$38,000</td>
+                            <td>尚未回本</td>
+                        </tr>
+                        <tr>
+                            <td>8-9</td>
+                            <td>43-44歲</td>
+                            <td>$50,000</td>
+                            <td>$50,000+</td>
+                            <td>1倍</td>
+                        </tr>
+                        <tr>
+                            <td>15</td>
+                            <td>50歲</td>
+                            <td>$50,000</td>
+                            <td>$80,000</td>
+                            <td>1.6倍</td>
+                        </tr>
+                        <tr>
+                            <td>20</td>
+                            <td>55歲</td>
+                            <td>$50,000</td>
+                            <td>$115,000</td>
+                            <td>2.3倍</td>
+                        </tr>
+                        <tr class="highlight">
+                            <td>30</td>
+                            <td>65歲</td>
+                            <td>$50,000</td>
+                            <td>$230,000</td>
+                            <td>4.6倍</td>
+                        </tr>
+                        <tr>
+                            <td>40</td>
+                            <td>75歲</td>
+                            <td>$50,000</td>
+                            <td>$450,000</td>
+                            <td>9倍</td>
+                        </tr>
+                        <tr class="gold">
+                            <td>50</td>
+                            <td>85歲</td>
+                            <td>$50,000</td>
+                            <td>$850,000</td>
+                            <td>17倍</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div style="font-size: 11px; color: #999; margin-top: 12px; line-height: 1.6;">
+                💡 藍色標記為退休階段，黃色標記為財富傳承里程碑
+            </div>
+        </div>
+
+        <!-- 退休成果 -->
+        <div class="section" id="section-retire">
+            <div class="section-title">退休規劃成果</div>
+            <div class="retire-summary">
+                <h3>30年後的預期退休資產 (65歲)</h3>
+                <div class="retire-amount">$230,000<small> USD</small></div>
+                <div class="retire-label">已繳保費的 4.6 倍</div>
+            </div>
+            <div class="extract-box">
+                <div class="label">退休後每月可提取</div>
+                <div class="amount">$1,000 USD / 月</div>
+                <div class="note">預計可持續提取至 90歲以上</div>
+            </div>
+            <div class="client-grid">
+                <div class="client-card">
+                    <div class="label">累計已繳保費</div>
+                    <div class="value">$50,000</div>
+                </div>
+                <div class="client-card">
+                    <div class="label">預期回報率</div>
+                    <div class="value">~5.5%</div>
+                </div>
+                <div class="client-card highlight" style="background: linear-gradient(135deg, #d4af37 0%, #f0c75e 100%);">
+                    <div class="label" style="color: rgba(255,255,255,0.8);">85歲傳承下一代</div>
+                    <div class="value" style="font-size: 24px;">$850,000</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 風險提示 -->
+        <div class="section" id="section-risk">
+            <div class="section-title">風險提示</div>
+            <div class="disclaimer">
+                <h4>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                        <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                    重要聲明
+                </h4>
+                <ul>
+                    <li>本計劃由友邦保險（國際）有限公司承保</li>
+                    <li>以上內容僅供參考，不構成任何保險產品要約或建議</li>
+                    <li>保單價值可能受市場波動影響，預期總現金價值並非保證</li>
+                    <li>請詳閱產品說明書及保單條款，了解完整保障內容及條款細則</li>
+                    <li>本演示基於假設回報率，實際回報可能有所不同</li>
+                    <li>提款金額及年期僅供參考，視乎個別情況而定</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="brand">友邦保險（國際）有限公司</div>
+            <p>香港北角電氣道183號友邦大樓</p>
+            <p style="margin-top: 8px; opacity: 0.7;">本頁面僅供展示用途</p>
+        </div>
+    </div>
+
+    <!-- Floating CTA -->
+    <div class="floating-cta" id="floatingCta">
+        <button class="btn-secondary" onclick="scrollToTop()">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                <path d="M12 19V5M5 12l7-7 7 7"/>
+            </svg>
+        </button>
+        <button class="btn-primary" onclick="openModal()">
+            立即預約咨詢
+        </button>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-handle"></div>
+            <h2>預約專業咨詢</h2>
+            <form id="consultForm" onsubmit="submitForm(event)">
+                <div class="form-group">
+                    <label>您的姓名</label>
+                    <input type="text" name="name" placeholder="請輸入姓名" required>
+                </div>
+                <div class="form-group">
+                    <label>聯絡電話</label>
+                    <input type="tel" name="phone" placeholder="請輸入電話號碼" required>
+                </div>
+                <div class="form-group">
+                    <label>咨詢產品</label>
+                    <select name="product">
+                        <option value="盈御3">盈御多元貨幣計劃 3</option>
+                        <option value="充裕未來">充裕未來系列</option>
+                        <option value="美好人生">美好人生保障計劃</option>
+                        <option value="其他">其他產品</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>備註（選填）</label>
+                    <input type="text" name="note" placeholder="想了解的內容或問題">
+                </div>
+                <button type="submit" class="form-submit">提交預約</button>
+            </form>
+            <div class="modal-close" onclick="closeModal()">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <div class="icon">✅</div>
+        <h3>提交成功！</h3>
+        <p>我們將盡快與您聯繫</p>
+    </div>
+
+    <script>
+        // Scroll animation
+        const sections = document.querySelectorAll('.section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        sections.forEach(section => observer.observe(section));
+
+        // Modal
+        function openModal() {
+            document.getElementById('modalOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('modalOverlay').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeModal();
+        });
+
+        // Form submit
+        function submitForm(e) {
+            e.preventDefault();
+            const form = e.target;
+            const data = new FormData(form);
+            console.log('Form data:', Object.fromEntries(data));
+            
+            closeModal();
+            const toast = document.getElementById('toast');
+            toast.classList.add('active');
+            setTimeout(() => toast.classList.remove('active'), 3000);
+            form.reset();
+        }
+
+        // Scroll to top
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Share functions
+        function shareToWechat() {
+            if (navigator.share) {
+                navigator.share({
+                    title: '友邦盈御多元貨幣計劃3 - 退休金規劃方案',
+                    text: '為您量身定制的退休儲蓄計劃',
+                    url: window.location.href
+                });
+            } else {
+                alert('請長按複製連結分享給好友');
+            }
+        }
+
+        function shareToMoments() {
+            if (navigator.share) {
+                navigator.share({
+                    title: '友邦盈御多元貨幣計劃3',
+                    text: '為您量身定制的退休儲蓄計劃，預期回報可達17倍！',
+                    url: window.location.href
+                });
+            } else {
+                alert('請長按複製連結分享到朋友圈');
+            }
+        }
+
+        // Hide CTA on scroll down, show on scroll up
+        let lastScroll = 0;
+        const cta = document.getElementById('floatingCta');
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 300 && currentScroll > lastScroll) {
+                cta.classList.add('hidden');
+            } else {
+                cta.classList.remove('hidden');
+            }
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>
